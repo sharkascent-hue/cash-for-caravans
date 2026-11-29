@@ -1,0 +1,98 @@
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Caravan buyers across England &amp; Wales</span>
+      <h1>Sell your caravan <em>for cash, today.</em></h1>
+      <p class="lead">Touring or static, spotless or tired, we'll give you a fair price for it. Tell us about your caravan, get a quote, and we'll collect it free from your drive, storage or site anywhere in England or Wales.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#quote">Get my free valuation <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost js-call" href="#quote" hidden><svg><use href="#i-phone"/></svg><span class="js-phone-text">Call us</span></a>
+        <a class="btn ghost js-noc" href="#how">How it works</a>
+      </div>
+      <ul class="ticks">
+        <li><svg><use href="#i-check"/></svg>Free, no-obligation quote</li>
+        <li><svg><use href="#i-check"/></svg>Free collection</li>
+        <li><svg><use href="#i-check"/></svg>Paid before we tow away</li>
+        <li><svg><use href="#i-check"/></svg>Any make, age or condition</li>
+      </ul>
+      <svg class="hero-art" viewBox="0 0 560 190" aria-hidden="true">
+        <line class="road" x1="0" y1="172" x2="560" y2="172" stroke="#c7cee0" stroke-width="4" stroke-dasharray="22 18"/>
+        <g transform="translate(30 10)">
+          <path d="M8 140V48C8 22 30 4 58 4h232c30 0 52 22 58 52l10 84z" fill="url(#ujack)"/>
+          <path d="M8 140V48C8 22 30 4 58 4h232c30 0 52 22 58 52l10 84z" fill="none" stroke="#0f1d40" stroke-width="7"/>
+          <rect x="226" y="36" width="96" height="46" rx="12" fill="#eef2fb" stroke="#0f1d40" stroke-width="6"/>
+          <path d="M236 46h30l-24 28h-6z" fill="#fff" opacity=".9"/>
+          <path d="M358 132h70l14-6" fill="none" stroke="#0f1d40" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="446" cy="124" r="7" fill="#0f1d40"/>
+          <path d="M0 140h372" stroke="#0f1d40" stroke-width="7" stroke-linecap="round"/>
+          <g class="wheel"><circle cx="136" cy="146" r="22" fill="#fff" stroke="#0f1d40" stroke-width="7"/><path d="M136 132v28M122 146h28" stroke="#0f1d40" stroke-width="4"/></g>
+          <g class="wheel"><circle cx="196" cy="146" r="22" fill="#fff" stroke="#0f1d40" stroke-width="7"/><path d="M196 132v28M182 146h28" stroke="#0f1d40" stroke-width="4"/></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="quote" id="quote">
+      <div class="quote-head">
+        <h2>Free caravan valuation</h2>
+        <p>Takes about 60 seconds. No obligation, no hard sell.</p>
+        <div class="steps-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <form id="qform" novalidate>
+        <div class="pane on" data-step="1">
+          <span class="lbl" id="typeLbl">What are you selling?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="typeLbl">
+            <label class="chip"><input type="radio" name="type" value="Touring caravan" checked><span><svg><use href="#i-tourer"/></svg>Touring</span></label>
+            <label class="chip"><input type="radio" name="type" value="Static caravan"><span><svg><use href="#i-static"/></svg>Static</span></label>
+            <label class="chip"><input type="radio" name="type" value="Motorhome"><span><svg><use href="#i-motor"/></svg>Motorhome</span></label>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="make">Make</label><input id="make" name="make" placeholder="e.g. Bailey, Swift" autocomplete="off" required><div class="err">Please tell us the make</div></div>
+            <div class="field"><label for="model">Model</label><input id="model" name="model" placeholder="e.g. Pegasus Rimini" autocomplete="off"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="year">Year</label><select id="year" name="year" required><option value="">Select year</option></select><div class="err">Please pick a year</div></div>
+            <div class="field"><label for="berth">Berth</label><select id="berth" name="berth"><option value="">Not sure</option><option>2 berth</option><option>3 berth</option><option>4 berth</option><option>5 berth</option><option>6+ berth</option></select></div>
+          </div>
+          <div class="form-nav"><button type="button" class="btn" data-next>Next: condition <svg><use href="#i-arrow"/></svg></button></div>
+        </div>
+
+        <div class="pane" data-step="2">
+          <div class="field"><label for="cond">Overall condition</label>
+            <select id="cond" name="condition" required>
+              <option value="">Select condition</option>
+              <option>Excellent, ready to go</option>
+              <option>Good, normal wear</option>
+              <option>Fair, needs a little work</option>
+              <option>Poor, damp or damage</option>
+              <option>Not sure</option>
+            </select><div class="err">Please pick one</div></div>
+          <div class="grid2">
+            <div class="field"><label for="finance">Outstanding finance?</label><select id="finance" name="finance"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+            <div class="field"><label for="where">Where is it kept?</label><select id="where" name="location"><option>On my drive</option><option>In storage</option><option>On a site / park</option><option>Somewhere else</option></select></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="mover">Motor mover?</label><select id="mover" name="mover"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+            <div class="field"><label for="awning">Awning?</label><select id="awning" name="awning"><option>None</option><option>Full awning</option><option>Porch awning</option><option>Both</option></select></div>
+          </div>
+          <div class="field"><label for="service">Service history</label><select id="service" name="service"><option>Full</option><option>Part</option><option>None</option><option>Not sure</option></select></div>
+          <div class="field"><label for="notes">Anything else? <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="notes" name="notes" placeholder="Other extras, any damp or damage, your asking price…"></textarea></div>
+          <div class="form-nav"><button type="button" class="btn ghost back" data-back aria-label="Back">Back</button><button type="button" class="btn" data-next>Next: your details <svg><use href="#i-arrow"/></svg></button></div>
+        </div>
+
+        <div class="pane" data-step="3">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><div class="err">Please add your name</div></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07…" required><div class="err">Please add a UK phone number</div></div>
+          <div class="field"><label for="pc">Postcode of the caravan</label><input id="pc" name="postcode" autocomplete="postal-code" placeholder="e.g. B15 2TT" required style="text-transform:uppercase"><div class="err">Please add a postcode</div></div>
+          <div class="form-nav"><button type="button" class="btn ghost back" data-back aria-label="Back">Back</button><button type="submit" class="btn">Get my quote</button></div>
+          <p class="fine">We only use your details to value your caravan. No spam, ever. <a href="privacy.html">Privacy policy</a></p>
+        </div>
+
+        <div class="pane done" data-step="4" role="status">
+          <div class="tick"><svg><use href="#i-check"/></svg></div>
+          <h3>Thanks, we've got it</h3>
+          <p id="doneMsg">We'll be in touch shortly with your valuation.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
