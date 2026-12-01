@@ -124,7 +124,7 @@ def footer():
   <div class="f-bottom">
     <div class="wrap">
       <span>&copy; <span id="yr"></span> Cash for Caravans UK Ltd. All rights reserved.</span>
-      <a class="credit" href="https://almlabmarketing.com/" target="_blank" rel="noopener">Website by <img src="https://almlabmarketing.com/almlab-credit-dark.png" alt="AlmLab" loading="lazy"></a>
+      <a class="credit" href="https://almlabmarketing.com/" target="_blank" rel="noopener">Website by <img src="https://almlabmarketing.com/almlab-credit.png" alt="AlmLab" loading="lazy"></a>
     </div>
   </div>
 </footer>

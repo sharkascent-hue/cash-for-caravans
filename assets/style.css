@@ -332,3 +332,8 @@ footer a[aria-current=page]{color:#fff}
 .region p{color:var(--muted);margin-top:6px;font-size:15px}
 @media (min-width:1101px){.regions{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:640px){.cta-btns .btn{flex:1 1 100%}}
+/* AlmLab footer credit: white-glow logo, readable size */
+.credit{opacity:1;gap:12px;font-size:15px;color:#c9d0e4}
+.credit img{height:46px;width:auto}
+.credit:hover img{filter:brightness(1.15)}
+@media (max-width:640px){.f-bottom .wrap{flex-direction:column;align-items:flex-start;gap:12px}.credit img{height:44px}}
