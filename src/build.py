@@ -25,6 +25,7 @@ NAV = [
     ('/what-we-buy/', 'What we buy'),
     ('/why-sell-to-us/', 'Why us'),
     ('/areas/', 'Areas'),
+    ('/recent-purchases/', 'Recent buys'),
     ('/faqs/', 'FAQs'),
     ('/contact/', 'Contact'),
 ]
@@ -190,6 +191,38 @@ LD = {
     "openingHours": "Mo-Su 08:00-20:00",
 }
 
+# ---------------------------------------------------------------- Recent purchases
+# Newest first. To add one: put a photo in assets/purchases/ and add a line here.
+# 'where' is optional (e.g. 'Cardiff'); leave it '' if not known.
+PURCHASES = [
+    {'img': '/assets/purchases/ace-celebration.jpg', 'title': 'Ace Celebration', 'kind': 'Touring caravan',
+     'when': 'December 2026', 'where': ''},
+]
+
+
+def purchase_card(x):
+    where = f' &middot; {x["where"]}' if x['where'] else ''
+    return f'''<article class="buy-card reveal">
+  <div class="buy-img"><img src="{x['img']}" alt="{x['title']} {x['kind'].lower()} we bought" loading="lazy" width="900" height="675"><span class="sold">Bought</span></div>
+  <div class="buy-body"><span class="buy-kind">{x['kind']}</span><h3>{x['title']}</h3><p>Bought {x['when']}{where}. Collected free, paid on the spot.</p></div>
+</article>'''
+
+
+def recent_strip():
+    cards = ''.join(purchase_card(x) for x in PURCHASES[:3])
+    return f'''<section class="sec recent-home">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Recently bought</span>
+      <h2>Caravans we've just bought</h2>
+    </div>
+    <div class="buy-grid">{cards}</div>
+    <div class="more reveal"><a class="btn ghost" href="/recent-purchases/">See all recent buys <svg><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+'''
+
+
 # ---------------------------------------------------------------- Home
 home_hero = f'''<section class="hero">
   <div class="wrap">
@@ -198,7 +231,7 @@ home_hero = f'''<section class="hero">
   </div>
 </section>
 '''
-home = home_hero + '\n' + STRIP
+home = home_hero + '\n' + STRIP + '\n' + recent_strip()
 write('.', 'Sell My Caravan for Cash | England & Wales | Cash for Caravans UK Ltd',
       'Sell your touring caravan, static caravan or motorhome for cash anywhere in England and Wales. Free valuation, free collection and payment before we tow it away.',
       strip_ids(home),
@@ -327,6 +360,16 @@ areas = (page_hero('Areas we cover', 'We cover all of England &amp; Wales',
 write('areas', 'Areas We Cover | Caravans Bought Across England & Wales',
       'We buy caravans anywhere in England and Wales, from London and the South West to the North East and Wales, with free collection.',
       areas)
+
+# ---------------------------------------------------------------- Recent purchases page
+recent = (page_hero('Recent buys', 'Caravans we\'ve recently bought',
+                    'Real caravans from real sellers. Every one collected for free and paid for before we towed it away.',
+                    'Recent buys') +
+          section('', 'Latest purchases', 'Just bought', 'Could yours be next? Get a free, no-obligation quote in about 60 seconds.',
+                  '<div class="buy-grid">' + ''.join(purchase_card(x) for x in PURCHASES) + '</div>'))
+write('recent-purchases', 'Recent Purchases | Caravans We\'ve Bought | Cash for Caravans UK Ltd',
+      'See caravans we\'ve recently bought across England and Wales. Free collection and payment before we tow.',
+      recent)
 
 # ---------------------------------------------------------------- FAQs
 extra_faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in [
