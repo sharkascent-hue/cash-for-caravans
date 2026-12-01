@@ -62,8 +62,8 @@ const CONFIG = {
     let ok=true;
     $$('[required]',pane).forEach(inp=>{
       let v=inp.value.trim(), good=!!v;
-      if(inp.id==='phone') good=v.replace(/\D/g,'').length>=10;
-      if(inp.id==='pc') good=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d?[A-Z]{0,2}$/i.test(v);
+      if(inp.id==='phone') good=v.replace(/\D/g,'').length>=7;
+      if(inp.id==='pc') good=v.replace(/\s/g,'').length>=2;
       inp.closest('.field').classList.toggle('bad',!good);
       if(!good&&ok){inp.focus();ok=false}
     });
