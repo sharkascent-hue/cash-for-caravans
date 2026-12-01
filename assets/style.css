@@ -337,3 +337,9 @@ footer a[aria-current=page]{color:#fff}
 .credit img{height:46px;width:auto}
 .credit:hover img{filter:brightness(1.15)}
 @media (max-width:640px){.f-bottom .wrap{flex-direction:column;align-items:flex-start;gap:12px}.credit img{height:44px}}
+
+/* quote form: after-submit actions */
+.done-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.done-actions .btn{width:100%}
+.done-note{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+.done-note a{color:var(--red);font-weight:600;display:inline-block}

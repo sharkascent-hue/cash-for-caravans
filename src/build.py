@@ -183,6 +183,7 @@ LD = {
     "@type": "LocalBusiness",
     "name": "Cash for Caravans UK Ltd",
     "telephone": "+447842063275",
+    "email": "cashforcaravansukltd@gmail.com",
     "description": "We buy touring caravans, static caravans and motorhomes for cash across England and Wales, with free collection.",
     "image": "/og-image.jpg",
     "areaServed": ["England", "Wales"],

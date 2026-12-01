@@ -2,7 +2,7 @@
 const CONFIG = {
   phone: "07842 063275",
   whatsapp: "447842063275",
-  email: "",          // where quote requests go, e.g. "info@cashforcaravans.co.uk"
+  email: "cashforcaravansukltd@gmail.com",
   formEndpoint: ""    // optional: a form service URL (e.g. Formspree) to receive quotes silently
 };
 /* ==================================================== */
@@ -100,9 +100,25 @@ const CONFIG = {
     if(CONFIG.formEndpoint){
       try{const r=await fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({...d,_subject:'Caravan quote: '+d.make+' '+(d.model||'')+' ('+d.year+')',message:msg})});sent=r.ok}catch(_){}
     }
-    if(!sent&&CONFIG.whatsapp){ window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg),'_blank'); sent=true; }
-    else if(!sent&&CONFIG.email){ location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Caravan quote request')+'&body='+encodeURIComponent(msg); sent=true; }
-    $('#doneMsg').textContent = 'Thanks '+d.name.split(' ')[0]+'. We\'ll call you on '+d.phone+' shortly with your valuation for your '+(d.make||'caravan')+'.';
+    const subject='Caravan quote: '+[d.make,d.model].filter(Boolean).join(' ')+' ('+d.year+')';
+    const mailto=CONFIG.email?'mailto:'+CONFIG.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg):'';
+    const waLink=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg):'';
+    if(!sent&&mailto){ location.href=mailto; }
+    else if(!sent&&waLink){ window.open(waLink,'_blank'); }
+    const first=d.name.split(' ')[0];
+    const dm=$('#doneMsg');
+    if(sent){ dm.textContent='Thanks '+first+'. We\'ll call you on '+d.phone+' shortly with your valuation for your '+(d.make||'caravan')+'.'; }
+    else {
+      dm.textContent='';
+      const p1=document.createElement('span');
+      p1.textContent='Thanks '+first+'. Your email app should now open with your caravan details filled in. Just press send and we\'ll call you on '+d.phone+' with your valuation.';
+      dm.appendChild(p1);
+      const box=document.createElement('span'); box.className='done-actions';
+      if(mailto){ const a=document.createElement('a'); a.className='btn'; a.href=mailto; a.textContent='Open email again'; box.appendChild(a); }
+      if(waLink){ const a=document.createElement('a'); a.className='btn ghost'; a.href=waLink; a.target='_blank'; a.rel='noopener'; a.textContent='Or send on WhatsApp'; box.appendChild(a); }
+      dm.appendChild(box);
+      if(CONFIG.email){ const n=document.createElement('small'); n.className='done-note'; n.innerHTML='Email didn\'t open? Email us at <a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>'; dm.appendChild(n); }
+    }
     show(4);
     btn.disabled=false; btn.textContent='Get my quote';
   });
