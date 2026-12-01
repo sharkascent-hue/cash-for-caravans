@@ -2,7 +2,7 @@
 const CONFIG = {
   phone: "07842 063275",
   whatsapp: "447842063275",
-  email: "cashforcaravansukltd@gmail.com",
+  email: "",          // add the business email here when ready
   formEndpoint: ""    // optional: a form service URL (e.g. Formspree) to receive quotes silently
 };
 /* ==================================================== */
