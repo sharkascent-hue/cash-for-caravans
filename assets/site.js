@@ -2,8 +2,9 @@
 const CONFIG = {
   phone: "07842 063275",
   whatsapp: "447842063275",
-  email: "",          // add the business email here when ready
-  formEndpoint: ""    // optional: a form service URL (e.g. Formspree) to receive quotes silently
+  email: "cashforcaravansuk1@gmail.com",
+  // Web3Forms access key: quote requests are emailed to the address it was created for
+  web3formsKey: "66d3a3d3-b829-4cd1-bfa1-b9429f39265f"
 };
 /* ==================================================== */
 
@@ -97,10 +98,20 @@ const CONFIG = {
     const msg=lines.join('\n');
     const btn=form.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Sending…';
     let sent=false;
-    if(CONFIG.formEndpoint){
-      try{const r=await fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({...d,_subject:'Caravan quote: '+d.make+' '+(d.model||'')+' ('+d.year+')',message:msg})});sent=r.ok}catch(_){}
-    }
     const subject='Caravan quote: '+[d.make,d.model].filter(Boolean).join(' ')+' ('+d.year+')';
+    if(CONFIG.web3formsKey){
+      try{
+        // FormData is a "simple" request (no CORS preflight), the format Web3Forms documents
+        const fd=new FormData();
+        Object.entries({access_key:CONFIG.web3formsKey,subject:subject,from_name:'Cash for Caravans website',
+            name:d.name,phone:d.phone,postcode:d.postcode,caravan_type:d.type,make:d.make,model:d.model||'',year:d.year,berth:d.berth||'',
+            condition:d.condition,finance_outstanding:d.finance,kept:d.location,motor_mover:d.mover,awning:d.awning,service_history:d.service,
+            notes:d.notes||'',message:msg}).forEach(([k,v])=>fd.append(k,v));
+        const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:fd});
+        const j=await r.json().catch(()=>({}));
+        sent=r.ok&&j.success!==false;
+      }catch(_){}
+    }
     const mailto=CONFIG.email?'mailto:'+CONFIG.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg):'';
     const waLink=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg):'';
     if(!sent&&mailto){ location.href=mailto; }
