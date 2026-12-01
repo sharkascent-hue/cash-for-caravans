@@ -13,6 +13,17 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 
 
+def _ver(rel):
+    """Short content hash, added as ?v= so browsers fetch new CSS/JS after every change."""
+    import hashlib
+    with open(os.path.join(OUT, rel), 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
+CSS_V = _ver('assets/style.css')
+JS_V = _ver('assets/site.js')
+
+
 def part(name):
     with open(os.path.join(SRC, name + '.html')) as f:
         return f.read()
@@ -68,7 +79,7 @@ def head(title, desc, extra=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 {extra}</head>
 <body>
 '''
@@ -172,7 +183,7 @@ def strip_ids(html):
 def write(path, title, desc, body, extra_head=''):
     html = (head(title, desc, extra_head) + SPRITE + '\n' + header() +
             '\n<main id="top">\n' + body + '\n' + links_to_pages(CTA) + '</main>\n\n' + footer() +
-            '\n' + links_to_pages(MBAR) + '\n<script src="/assets/site.js"></script>\n</body>\n</html>\n')
+            '\n' + links_to_pages(MBAR) + '\n<script src="/assets/site.js?v=' + JS_V + '"></script>\n</body>\n</html>\n')
     d = os.path.join(OUT, path)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'index.html'), 'w') as f:
