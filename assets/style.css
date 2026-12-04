@@ -358,3 +358,6 @@ footer a[aria-current=page]{color:#fff}
 .buy-body p{color:var(--muted);margin-top:6px;font-size:15px}
 .recent-home{padding-top:72px;padding-bottom:72px}
 .links a.btn,.links a.btn:hover{color:#fff}
+/* AlmLab credit: its own centred row under the copyright, same size on every AlmLab site */
+.f-bottom .wrap .credit{flex-basis:100%;width:100%;justify-content:center;align-self:center;opacity:1}
+.f-bottom .wrap .credit img{height:52px}
