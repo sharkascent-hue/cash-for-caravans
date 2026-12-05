@@ -206,6 +206,8 @@ LD = {
 # Newest first. To add one: put a photo in assets/purchases/ and add a line here.
 # 'where' is optional (e.g. 'Cardiff'); leave it '' if not known.
 PURCHASES = [
+    {'img': '/assets/purchases/ace-award.jpg', 'title': 'Ace Award', 'kind': 'Touring caravan',
+     'when': 'December 2026', 'where': 'Blackpool'},
     {'img': '/assets/purchases/ace-jubilee.jpg', 'title': 'Ace Jubilee', 'kind': 'Touring caravan',
      'when': 'December 2026', 'where': ''},
     {'img': '/assets/purchases/bailey-senator.jpg', 'title': 'Bailey Senator', 'kind': 'Touring caravan',
