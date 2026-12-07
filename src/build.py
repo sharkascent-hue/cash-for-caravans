@@ -128,6 +128,7 @@ def footer():
         <li class="js-call-li" hidden><a class="js-call-plain" href="/contact/"></a></li>
         <li class="js-wa-li" hidden><a class="js-wa-plain" href="/contact/">WhatsApp us</a></li>
         <li class="js-mail-li" hidden><a class="js-mail" href="/contact/"></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61597179926311" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="{QUOTE_URL}">Request a free valuation</a></li>
         <li>Open 7 days, 8am to 8pm</li>
       </ul>
@@ -200,6 +201,7 @@ LD = {
     "image": "/og-image.jpg",
     "areaServed": ["England", "Wales"],
     "openingHours": "Mo-Su 08:00-20:00",
+    "sameAs": ["https://www.facebook.com/profile.php?id=61597179926311"],
 }
 
 # ---------------------------------------------------------------- Recent purchases
@@ -449,6 +451,7 @@ contact = (page_hero('Contact us', 'Get in touch',
       <div class="ccard reveal js-call-card" hidden><div class="ic"><svg><use href="#i-phone"/></svg></div><h3>Call us</h3><p>The quickest way to get a price.</p><a class="big js-call-plain" href="/contact/"></a></div>
       <div class="ccard reveal js-wa-card" hidden><div class="ic"><svg><use href="#i-wa"/></svg></div><h3>WhatsApp</h3><p>Send a few photos and we'll reply with an offer.</p><a class="big js-wa-plain" href="/contact/">Message us</a></div>
       <div class="ccard reveal js-mail-card" hidden><div class="ic"><svg><use href="#i-chat"/></svg></div><h3>Email</h3><p>We'll get back to you the same day.</p><a class="big js-mail" href="/contact/"></a></div>
+      <div class="ccard reveal"><div class="ic"><svg><use href="#i-fb"/></svg></div><h3>Facebook</h3><p>Follow us to see the caravans we've bought.</p><a class="big" href="https://www.facebook.com/profile.php?id=61597179926311" target="_blank" rel="noopener">Find us on Facebook</a></div>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-clock"/></svg></div><h3>Opening hours</h3><p>Monday to Sunday</p><span class="big">8am to 8pm</span></div>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-pin"/></svg></div><h3>Where we cover</h3><p>All of England and Wales, with free collection.</p><a class="big" href="/areas/">Areas we cover</a></div>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-pound"/></svg></div><h3>Free quote</h3><p>Fill in our 60-second form and we'll call you back.</p><a class="big" href="/get-a-quote/">Get a quote</a></div>
